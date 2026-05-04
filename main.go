@@ -20,6 +20,9 @@ func main() {
 
 		var items []string
 		json.Unmarshal(file, &items)
-		fmt.Println(items)
+
+		for i, item := range items {
+			fmt.Println(i, item)
+		}
 	}
 }
