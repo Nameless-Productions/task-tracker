@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 )
 
 func main() {
@@ -44,5 +45,30 @@ func main() {
 		data, _ := json.MarshalIndent(items, "", "")
 		os.WriteFile("todos.json", data, 0644)
 
+	case ("delete"):
+		if len(args) <= 2 {
+			log.Fatal("No index provided")
+		}
+		index := args[2]
+
+		file, err := os.ReadFile("todos.json")
+		if err != nil {
+			fmt.Println("Done!")
+			return
+		}
+
+		var items []string
+		json.Unmarshal(file, &items)
+
+		i, err := strconv.Atoi(index)
+		if err != nil {
+			log.Fatal("Invalid index")
+		}
+		items = append(items[:i], items[i+1:]...)
+
+		data, _ := json.MarshalIndent(items, "", "")
+		os.WriteFile("todos.json", []byte(data), 0644)
+
+		fmt.Println("Done!")
 	}
 }
